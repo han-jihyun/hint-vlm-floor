@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://han-jihyun.github.io/hint-vlm-floor/assets/paper_overview.jpg">
 <meta property="og:url" content="https://han-jihyun.github.io/hint-vlm-floor/">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f74d0'/%3E%3Cpath d='M14 44h36M22 44V26h16v18' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f74d0'/%3E%3Cpath d='M21 16v32M43 16v32M21 32h22' stroke='white' stroke-width='8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -442,7 +442,7 @@ footer{text-align:left;padding-inline:0}
 <body>
 <header class="topbar">
   <div class="topbar-in">
-    <a class="wordmark" href="#top"><i aria-hidden="true"><span style="background:var(--f-tile)"></span><span style="background:var(--f-wood)"></span><span style="background:var(--f-grass)"></span><span style="background:var(--f-carpet)"></span><span style="background:var(--f-gravel)"></span></i>HINT-VLM<b style="font-weight:500;color:var(--muted)">&nbsp;+ 지면</b></a>
+    <a class="wordmark" href="#top">HINT-VLM</a>
     <nav class="toc" aria-label="Contents">
       <a href="#overview">TL;DR</a>
       <a href="#experiment">Experiment</a>
@@ -513,7 +513,7 @@ footer{text-align:left;padding-inline:0}
 
 <section class="wrap sec" id="experiment" aria-labelledby="demo-h">
   <p class="eyebrow"><b>02</b>Experiment</p>
-  <h2 id="demo-h">바닥이 바뀌면, 밀 수 있는 물체도 바뀔까?</h2>
+  <h2 id="demo-h">같은 물체, 다른 바닥</h2>
   <p class="lede">물체를 고르고 지면을 눌러 보자. 같은 물체를 같은 카메라 위치·같은 방향에서 지면만 바꿔 민 실제 테스트 trial이다. 지면을 누르면 시뮬레이션 결과와 세 가지 판단이 나온다. 밀어내는 데 필요한 힘은 μ<sub>물체</sub>·μ<sub>지면</sub>·m·g이고, 평판은 70 N에서 멈춘다.</p>
   <ul class="limits" style="margin-top:12px;font-size:.92rem"><li><b>Vanilla VLM</b>: 이 이미지를 본 Qwen이 “로봇이 밀어낼 수 있나?”에 Yes라고 답할 확률. VLM만의 판단이다.</li><li>막대가 가운데 선(0.5)을 넘으면 <b>O</b>(밀 수 있다), 못 넘으면 <b>X</b>(밀 수 없다).</li><li><b>VLM-GP (물체만)</b>: VLM 판단에 GP 보정을 더한 값. GP는 지면을 모른다.</li><li><b>VLM-GP + 지면</b>: 여기에 VLM이 이미지에서 읽은 지면 종류를 더한 값. 두 GP 모두 질량·마찰은 시뮬레이터 값이다.</li></ul>
   <div class="kicker">물체 선택</div>
@@ -547,7 +547,7 @@ footer{text-align:left;padding-inline:0}
 
 <section class="wrap sec" id="try" aria-labelledby="try-h">
   <p class="eyebrow"><b>03</b>Try It</p>
-  <h2 id="try-h">가구와 바닥을 골라 판단해 보기</h2>
+  <h2 id="try-h">직접 판단해 보기</h2>
   <p class="lede">학습에 쓴 가구 중 종류별 12종이다. 가구와 지면을 고르고 <b>판단하기</b>를 누르면 VLM-GP(+지면)가 밀 수 있는지(O) 없는지(X)를 판단하고, 시뮬레이션에서 그 조합을 실제로 밀어 본 결과와 비교한다.</p>
   <div class="tool">
     <div class="pick">
@@ -594,10 +594,10 @@ footer{text-align:left;padding-inline:0}
 
 <section class="wrap sec" id="unseen" aria-labelledby="unseen-h">
   <p class="eyebrow"><b>04</b>Unseen Object</p>
-  <h2 id="unseen-h">처음 보는 안락의자, 카펫 위에서</h2>
+  <h2 id="unseen-h">처음 보는 물체</h2>
   <p class="lede">학습에 한 번도 쓰지 않은 가구는 논문 방식대로 판단한다. VLM이 첫인상을 말하고, 이미지에서 질량·마찰·재질·지면을 추정하면, GP가 그 속성으로 VLM의 판단을 올리거나 내린다.</p>
   <div class="case">
-    <figure class="case-img"><img src="assets/thumbs/armchair_dutchtown.jpg" alt="처음 보는 천 소재 안락의자"><figcaption>안락의자 · 실제 질량 30–45 kg · 학습에 쓰지 않은 가구</figcaption></figure>
+    <figure class="case-img"><img src="assets/thumbs/armchair_dutchtown.jpg" alt="처음 보는 천 소재 안락의자"><figcaption>안락의자, 카펫 위 · 실제 질량 30–45 kg · 학습에 쓰지 않은 가구</figcaption></figure>
     <div class="verdict-card">
       <div class="ox"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M24 24 76 76M76 24 24 76" style="stroke:var(--fail)"/></svg><div><b>밀 수 없다</b><span>VLM-GP + 지면 <span class="mono">0.30</span> · 시뮬레이션에서 <span class="mono">78</span>번 중 <span class="mono">0</span>번 밀림</span></div></div>
       <div class="steps">
@@ -620,7 +620,7 @@ footer{text-align:left;padding-inline:0}
 
 <section class="wrap sec" id="method" aria-labelledby="method-h">
   <p class="eyebrow"><b>05</b>Method</p>
-  <h2 id="method-h">이미지에서 밀기 판단까지</h2>
+  <h2 id="method-h">방법</h2>
   <div class="eqbox">
     <math display="block"><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mtext>VLM</mtext></msub><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>Δ</mi><mtext>GP</mtext></msub><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math>
     <math display="block"><mi>φ</mi><mo>=</mo><mo stretchy="false">[</mo><mi>m</mi><mo>,</mo><msub><mi>μ</mi><mtext>obj</mtext></msub><mo>,</mo><mi mathvariant="bold">s</mi><mo>,</mo><msub><mi>c</mi><mtext>mat</mtext></msub><mrow class="hl"><mo>,</mo><msub><mi>μ</mi><mtext>floor</mtext></msub></mrow><mo stretchy="false">]</mo></math>
@@ -651,7 +651,7 @@ footer{text-align:left;padding-inline:0}
 
 <section class="wrap sec" id="results" aria-labelledby="res-h">
   <p class="eyebrow"><b>06</b>Results</p>
-  <h2 id="res-h">재현, 그리고 지면을 더한 결과</h2>
+  <h2 id="res-h">결과</h2>
 
   <div class="kicker">HINT-VLM Table I 재현 (시뮬레이션 열)</div>
   <div class="tbl-wrap"><table>
@@ -689,10 +689,10 @@ footer{text-align:left;padding-inline:0}
   </div>
   <p class="callout">LaMa 인페인팅을 붙이기 전에 효과의 상한부터 쟀다. 물체를 치우고 렌더링한 지면, 즉 완벽한 복원을 써도 러그 장면의 밀기 예측 AUROC는 0.016밖에 오르지 않는다 (0.924 → 0.940). 러그가 이미 물체 주변으로 보이기 때문이다. 그래서 이동 가능성 추정에서는 복원을 뺐다.</p>
 
-  <div class="kicker">밀까, 돌아갈까? (식 (4) 토이 플래너)</div>
+  <div class="kicker">밀까, 돌아갈까: 손해 시간</div>
   <div class="legend" id="lineLegend"></div>
   <div class="chart" id="regretChart"></div>
-  <p class="note" style="text-align:center;margin-top:6px">모든 결과를 아는 오라클 대비 손해 본 시간. 테스트 trial 10,399개, 장애물 주변 경로 비용은 5 s로 고정했다 (식 (4)의 a = b = r = 5 s). 우회로가 30 s일 때 지면을 아는 GP는 손해 시간을 절반으로 줄이고 (2.51 → 1.21 s), 헛되이 민 비율을 12.0%에서 5.1%로 낮춘다. 정답 속성 기준.</p>
+  <p class="note" style="text-align:center;margin-top:6px">논문 식 (4)의 비용으로 밀기와 우회 중 하나를 고르는 단순화한 계획 실험이다. 세로축은 모든 결과를 아는 오라클 대비 손해 본 시간. 테스트 trial 10,399개, 장애물 주변 경로 비용은 5 s로 고정했다 (식 (4)의 a = b = r = 5 s). 우회로가 30 s일 때 지면을 아는 GP는 손해 시간을 절반으로 줄이고 (2.51 → 1.21 s), 헛되이 민 비율을 12.0%에서 5.1%로 낮춘다. 정답 속성 기준.</p>
 </section>
 
 <section class="wrap sec" id="conclusion" aria-labelledby="concl-h">
