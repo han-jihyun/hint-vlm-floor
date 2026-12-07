@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f74d0'/%3E%3Cpath d='M14 44h36M22 44V26h16v18' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* Layout: one centered column like an academic project page; floors are the recurring visual system (real texture chips + one color per floor class). */
@@ -422,12 +422,12 @@ footer{text-align:left;padding-inline:0}
 }
 </style>
 <style>
-/* identity v3: 실험 노트 / 논문 지면. 종이 배경 + 모눈, 명조 제목, 각진 모서리, 먹색 선, § 번호 */
+/* identity v3: 실험 노트 / 논문 지면. 종이 배경 + 모눈, 고딕(Sora+Pretendard) 제목, 각진 모서리, 먹색 선, § 번호 */
 :root,:root[data-theme="light"]{
   --bg:#f4f1e8; --surface:#ebe6d9; --surface-2:#dfd8c7; --ink:#17181a; --muted:#5f5b52; --line:#cbc3b1;
   --accent:#1d3fcf; --accent-soft:#dfe4f8; --accent-ink:#1a34a6; --ice:#6f86e8; --ours:#e6e9f6;
   --ok:#2b7a43; --ok-soft:#dcebd9; --fail:#b2402a; --fail-soft:#f2ddd4; --grid:rgba(23,24,26,.045);
-  --display:"Noto Serif KR","Nanum Myeongjo",serif; --body:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --display:"Sora","Pretendard Variable","Pretendard","Apple SD Gothic Neo",sans-serif; --body:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   color-scheme:light}
 :root[data-theme="dark"]{
   --bg:#141414; --surface:#1d1d1c; --surface-2:#2a2927; --ink:#ece8de; --muted:#a39d90; --line:#3a3833;
@@ -440,7 +440,7 @@ h1,h2,h3,h4{font-family:var(--display)}
 .fchip i{border-radius:1px}
 /* 위쪽 바 */
 .topbar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--ink)}
-.wordmark{font:900 1.05rem var(--display);letter-spacing:-.02em}
+.wordmark{font:800 1.02rem var(--display);letter-spacing:-.02em}
 .wordmark span{font:600 .78rem var(--mono);color:var(--accent);margin-left:2px}
 .toc a{border-radius:0;font:500 .82rem var(--body);padding:6px 8px}
 .toc a b{font:600 .7rem var(--mono);color:var(--muted);margin-right:4px}
@@ -452,8 +452,8 @@ h1,h2,h3,h4{font-family:var(--display)}
 .eyebrow b{border:0;padding:0;border-radius:0;color:var(--accent);font:600 .78rem var(--mono)}
 .eyebrow b::before{content:"§ "}
 .eyebrow::after{display:none}
-h2{font:900 clamp(1.8rem,4vw,2.7rem)/1.22 var(--display);letter-spacing:-.025em}
-.kicker{font:700 1.15rem var(--display)}
+h2{font:700 clamp(1.7rem,3.8vw,2.5rem)/1.25 var(--display);letter-spacing:-.025em}
+.kicker{font:700 1.1rem var(--display);letter-spacing:-.015em}
 .sub-h{font-family:var(--display)}
 figcaption b{color:var(--ink)}
 /* 카드: 먹선 + 어긋난 그림자 */
@@ -471,8 +471,8 @@ pre{background:var(--bg);border:1px solid var(--line)}
 .hero{padding-top:36px;border:0}
 .runhead{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;font:500 .74rem var(--mono);color:var(--muted);border-bottom:1px solid var(--ink);padding-bottom:8px;letter-spacing:.03em}
 .hero h1.title{margin:26px 0 0;font-family:var(--display)}
-.title .big{display:block;font:900 clamp(3.4rem,11vw,7.4rem)/.92 var(--display);letter-spacing:-.045em}
-.title .long{display:block;font:400 clamp(1.1rem,2.4vw,1.6rem)/1.38 var(--display);margin-top:16px;max-width:42ch;letter-spacing:-.01em}
+.title .big{display:block;font:800 clamp(3.2rem,10vw,6.6rem)/.95 var(--display);letter-spacing:-.04em}
+.title .long{display:block;font:500 clamp(1.05rem,2.2vw,1.45rem)/1.42 var(--display);color:var(--muted);margin-top:16px;max-width:42ch;letter-spacing:-.01em}
 .byline{margin-top:20px;font-size:.95rem;display:grid;gap:2px}
 .byline .muted{color:var(--muted);font-size:.86rem}
 .links{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 24px;margin-top:22px;font:500 .95rem var(--body)}
@@ -483,13 +483,15 @@ pre{background:var(--bg);border:1px solid var(--line)}
 .hero-fig{margin:34px 0 0;max-width:880px}
 .hero-fig video{width:100%;display:block;border:1px solid var(--ink);background:#fff}
 .hero-fig figcaption{margin-top:8px;font-size:.86rem;color:var(--muted)}
-.thesis{font:600 clamp(1.25rem,2.6vw,1.75rem)/1.55 var(--display);margin:34px 0 0;max-width:36ch;letter-spacing:-.015em}
+.thesis{font:600 clamp(1.15rem,2.3vw,1.55rem)/1.6 var(--display);margin:34px 0 0;max-width:36ch;letter-spacing:-.015em}
 .thesis em{font-style:normal;background:linear-gradient(transparent 60%,var(--accent-soft) 60%)}
+/* 숫자 강조는 Sora */
+.key b{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
 /* 결론 */
 .takeaways{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
 .takeaways li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
-.tk-n{font:900 3.2rem/1 var(--display);color:var(--accent)}
-.takeaways h3{font:700 1.22rem/1.4 var(--display)}
+.tk-n{font:800 3rem/1 var(--display);color:var(--accent)}
+.takeaways h3{font:700 1.15rem/1.45 var(--display);letter-spacing:-.015em}
 .takeaways p{color:var(--muted);margin-top:6px;max-width:70ch}
 .takeaways p b{color:var(--ink)}
 @media (max-width:520px){.takeaways li{grid-template-columns:2.6rem minmax(0,1fr);gap:12px}.tk-n{font-size:2.2rem}.wordmark span{display:none}}
