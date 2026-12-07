@@ -7,7 +7,9 @@
 <meta name="description" content="HINT-VLM의 VLM-GP를 Isaac Sim에서 재현하고, GP에 지면 마찰 정보를 더해 휴머노이드가 밀 수 있는 물체를 더 잘 판단하는지 확인한 2026-2 공간지능특론 프로젝트.">
 <meta property="og:title" content="HINT-VLM 재현과 지면 확장">
 <meta property="og:description" content="바닥이 바뀌면 휴머노이드가 밀 수 있는 물체도 바뀔까? VLM-GP 재현과 지면 정보 확장.">
-<meta property="og:image" content="assets/paper_overview.jpg">
+<meta property="og:image" content="https://han-jihyun.github.io/hint-vlm-floor/assets/paper_overview.jpg">
+<meta property="og:url" content="https://han-jihyun.github.io/hint-vlm-floor/">
+<meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f74d0'/%3E%3Cpath d='M14 44h36M22 44V26h16v18' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -448,7 +450,7 @@ footer{text-align:left;padding-inline:0}
       <p class="affil note"><span><sup>1</sup>Georgia Tech</span><span><sup>2</sup>VinMotion</span><span><sup>3</sup>USC</span></p>
       <p class="ours-line">이 페이지는 위 논문의 <b>재현과 확장</b>이다. VLM-GP를 Isaac Sim에서 다시 만들고 GP에 <b>지면 정보</b>를 더했다.<br><b>조동진 · 한지현</b> · 2026-2 공간지능특론</p>
       <nav class="btns" aria-label="링크">
-        <span class="btn off" id="proposalLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>프로포절 영상 <small>추가 예정</small></span>
+        <a class="btn primary" id="proposalLink" href="https://www.youtube.com/watch?v=iYcXKWJ_W4o" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>프로포절 영상</a>
         <a class="btn" href="https://arxiv.org/abs/2611.11665" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg>arXiv</a>
         <a class="btn" href="https://yzwfromk.github.io/HINT_VLM/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>원 논문 페이지</a>
         <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h4v6H5v-2a4 4 0 0 1 2-4zM15 7h4v6h-6v-2a4 4 0 0 1 2-4z"/></svg>BibTeX</a>
