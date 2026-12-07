@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -297,7 +297,7 @@ footer{padding-block:48px 56px;text-align:center;font-size:.82rem;color:var(--mu
 @media (max-width:520px){.attrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style>
-/* GitHub Pages 판: 왼쪽 고정 목차 + 섹션 라벨 + 왼쪽 정렬 제목 */
+/* GitHub Pages 판: 흰 배경 + 위쪽 바(다섯 바닥 색 진행선) + 번호 섹션 제목 */
 :root[data-theme="light"]{
   --bg:#ffffff; --surface:#f3f7fb; --surface-2:#e5eef7; --ink:#13223a; --muted:#5a6b80; --line:#dbe5ef;
   --accent:#1f74d0; --accent-soft:#e3f0fc; --accent-ink:#155aa6; --ice:#6cc3f0;
@@ -306,20 +306,26 @@ footer{padding-block:48px 56px;text-align:center;font-size:.82rem;color:var(--mu
   --ours:#edf5fd; color-scheme:light}
 html,body{margin:0}
 body{background:var(--bg)}
-:root[data-theme="dark"] body{background:radial-gradient(1200px 520px at 60% -120px,rgba(107,182,245,.16),transparent 70%),var(--bg)}
-.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:36px;max-width:1260px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
-.side{position:sticky;top:0;align-self:start;height:100vh;padding-top:96px;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:28px}
-.toc{display:grid;border-left:1px solid var(--line)}
-.toc a{display:block;padding:8px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;font-size:.9rem;border-radius:0 8px 8px 0}
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:18px;height:56px;padding:0 max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
+.wordmark{font:700 .98rem var(--display);color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.wordmark i{display:inline-grid;grid-template-columns:repeat(5,4px);gap:2px}
+.wordmark i span{width:4px;height:14px;border-radius:2px}
+.toc{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
+.toc::-webkit-scrollbar{display:none}
+.toc a{white-space:nowrap;color:var(--muted);text-decoration:none;font-size:.86rem;padding:6px 10px;border-radius:999px}
 .toc a:hover{color:var(--ink)}
-.toc a.on{border-left-color:var(--accent);background:var(--surface);color:var(--ink);font-weight:500}
-.theme-btn{justify-self:start;align-self:flex-start;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 .78rem var(--body);padding:6px 12px;border-radius:999px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.toc a.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.theme-btn{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
 .theme-btn:hover{color:var(--ink);border-color:var(--accent)}
-.theme-btn svg{width:14px;height:14px}
+.theme-btn svg{width:16px;height:16px}
+.progress{height:3px;display:grid;grid-template-columns:repeat(5,1fr);transform-origin:0 50%;transform:scaleX(0)}
 .content{min-width:0}
-.content .wrap{max-width:1000px;margin:0;padding-left:0;padding-right:0}
-.sec{padding-block:64px 8px;scroll-margin-top:24px}
-.eyebrow{font:700 .74rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.content .wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.sec{padding-block:72px 8px;scroll-margin-top:64px}
+.eyebrow{display:flex;align-items:center;gap:10px;font:500 .86rem var(--body);color:var(--muted);margin:0 0 10px}
+.eyebrow b{font:500 .8rem var(--mono);color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:1px 7px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
 h2{text-align:left;font-size:clamp(1.6rem,3.2vw,2.2rem)}
 .lede{margin:16px 0 0;max-width:72ch}
 .kicker{text-align:left;text-transform:none;letter-spacing:-.01em;font:600 1.12rem var(--display);color:var(--ink);margin:40px 0 14px}
@@ -332,26 +338,37 @@ ul.limits{margin-left:0}
 .teaser{margin-top:22px}
 .teaser figcaption{margin-inline:0}
 
-/* hero */
-.hero{text-align:center;padding-block:84px 8px;scroll-margin-top:0}
-.hero h1.brand{font:800 clamp(3rem,9vw,5.6rem)/1 var(--display);letter-spacing:-.03em;margin:0;max-width:none}
-.full{font:500 clamp(1.05rem,2.3vw,1.55rem)/1.4 var(--display);margin:18px auto 0;max-width:34ch;color:var(--ink)}
-.hero .authors{margin-top:22px;font-weight:500;font-size:1.02rem;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}
-.hero .affil{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px}
-.venue{color:var(--muted);margin:14px auto 0;max-width:60ch;font-size:.95rem}
-.notice{margin:22px auto 0;max-width:780px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:.92rem;background:color-mix(in srgb,var(--surface) 60%,transparent)}
-.notice b{color:var(--accent-ink)}
-.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:9px 16px;color:var(--ink);text-decoration:none;background:color-mix(in srgb,var(--surface) 50%,transparent);font-size:.95rem;line-height:1.15;text-align:left}
+/* hero: 왼쪽 글, 오른쪽 영상 */
+.hero{text-align:left;padding-block:56px 0;scroll-margin-top:64px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.venue-chip{display:inline-flex;align-items:center;gap:8px;font:500 .78rem var(--body);color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:5px 12px}
+.venue-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.hero h1.title{font:700 clamp(1.55rem,3.2vw,2.3rem)/1.28 var(--display);letter-spacing:-.02em;margin:16px 0 0;max-width:none;text-align:left}
+.hero h1.title em{font-style:normal;color:var(--accent)}
+.hero .authors{margin-top:18px;font-weight:500;font-size:.98rem;display:flex;flex-wrap:wrap;gap:2px 14px}
+.hero .affil{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:4px;font-size:.86rem}
+.ours-line{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--muted)}
+.ours-line b{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:7px 15px;color:var(--ink);text-decoration:none;background:var(--bg);font:500 .86rem var(--body)}
 a.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn svg{width:18px;height:18px;flex:none}
-.btn small{display:block;font-size:.7rem;color:var(--muted)}
-.btn.off{cursor:default;opacity:.8}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+a.btn.primary:hover{color:#fff;filter:brightness(1.08)}
+.btn svg{width:15px;height:15px;flex:none}
+.btn small{font-size:.74rem;color:var(--muted)}
+.btn.off{cursor:default;border-style:dashed;color:var(--muted)}
+.hero-media{margin:0}
+.hero-media video{width:100%;display:block;border-radius:16px;background:var(--surface);box-shadow:0 18px 40px -24px rgba(19,34,58,.45)}
+.hero-media figcaption{font-size:.84rem;margin-top:10px}
+.floorband{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:44px}
+.floorband div{height:64px;border-radius:10px;background-size:340%;background-position:8% 96%;position:relative;overflow:hidden}
+.floorband span{position:absolute;left:8px;bottom:6px;font:600 .74rem var(--display);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.floorband small{position:absolute;right:8px;bottom:7px;font:500 .66rem var(--mono);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 
 /* overview */
-.ov-fig{margin:24px 0 0}
-.ov-fig img{width:100%;max-width:640px;display:block;border-radius:12px;background:#fff;border:1px solid var(--line)}
-.ov-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.ov-fig{margin:0}.ov-fig figcaption{text-align:right}
+.ov-fig img{width:100%;max-width:430px;margin-left:auto;display:block;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.ov-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:start}
 .ov-grid .lede{margin-top:0}
 .tldr h3{font-size:1rem;margin:24px 0 6px}
 .tldr p{font-size:.97rem}
@@ -388,55 +405,72 @@ details.fold>figure{margin:0;padding:0 18px 18px}
 .copy:hover{color:var(--accent);border-color:var(--accent)}
 footer{text-align:left;padding-inline:0}
 
-@media (max-width:1000px){
-  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
-  .side{height:auto;padding:0;z-index:20;background:var(--bg);flex-direction:row;align-items:center;gap:8px;border-bottom:1px solid var(--line);margin:0 -16px;padding:0 16px}
-  .toc{display:flex;overflow-x:auto;border-left:0;flex:1;scrollbar-width:none}
-  .toc::-webkit-scrollbar{display:none}
-  .toc a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;border-radius:0;padding:12px 10px;margin:0}
-  .toc a.on{border-bottom-color:var(--accent);background:transparent}
-  .theme-btn span{display:none}
-  .hero{padding-top:48px}
-  .ov-grid,.live,.case{grid-template-columns:minmax(0,1fr)}
+@media (max-width:900px){
+  .hero-grid,.ov-grid,.live,.case{grid-template-columns:minmax(0,1fr)}
   .modules{grid-template-columns:minmax(0,1fr)}
+  .toc{justify-content:flex-start}
+  .wordmark b{display:none}
+}
+@media (max-width:520px){
+  .topbar-in{gap:8px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+  .content .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .hero{padding-top:32px}
+  .floorband{gap:4px}.floorband div{height:46px}.floorband small{display:none}
 }
 </style>
 </head>
 <body>
-<div class="layout">
-<aside class="side">
-  <nav class="toc" aria-label="목차">
-    <a href="#top">개요</a>
-    <a href="#experiment">실험</a>
-    <a href="#try">직접 해 보기</a>
-    <a href="#unseen">처음 보는 물체</a>
-    <a href="#method">방법</a>
-    <a href="#results">결과</a>
-    <a href="#limits">한계</a>
-    <a href="#bibtex">BibTeX</a>
-  </nav>
-  <button type="button" class="theme-btn" id="themeBtn" aria-label="밝은 화면과 어두운 화면 바꾸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="themeLbl">라이트 모드</span></button>
-</aside>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="wordmark" href="#top"><i aria-hidden="true"><span style="background:var(--f-tile)"></span><span style="background:var(--f-wood)"></span><span style="background:var(--f-grass)"></span><span style="background:var(--f-carpet)"></span><span style="background:var(--f-gravel)"></span></i>HINT-VLM<b style="font-weight:500;color:var(--muted)">&nbsp;+ 지면</b></a>
+    <nav class="toc" aria-label="목차">
+      <a href="#overview">개요</a>
+      <a href="#experiment">실험</a>
+      <a href="#try">직접 해 보기</a>
+      <a href="#unseen">처음 보는 물체</a>
+      <a href="#method">방법</a>
+      <a href="#results">결과</a>
+      <a href="#limits">한계</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="어두운 화면으로 바꾸기"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"><span style="background:var(--f-tile)"></span><span style="background:var(--f-wood)"></span><span style="background:var(--f-grass)"></span><span style="background:var(--f-carpet)"></span><span style="background:var(--f-gravel)"></span></div>
+</header>
 
 <div class="content">
-<header class="hero wrap" id="top">
-  <h1 class="brand">HINT-VLM</h1>
-  <p class="full">Humanoid Interactive Navigation over Rough Terrain with Embodiment-Grounded Vision-Language Model</p>
-  <p class="authors"><span>Ziwon Yoon<sup>1</sup></span><span>Seok Hwan Kim<sup>1</sup></span><span>Yiyu Chen<sup>2</sup></span><span>Quan Nguyen<sup>3</sup></span><span>Lu Gan<sup>1</sup></span><span>Ye Zhao<sup>1</sup></span></p>
-  <p class="affil"><span><sup>1</sup>Georgia Institute of Technology</span><span><sup>2</sup>VinMotion</span><span><sup>3</sup>University of Southern California</span></p>
-  <p class="venue">CoRL 2026 Workshop on Spatial Intelligence and Structured Reasoning for Embodied Navigation (SISREN)</p>
-  <div class="notice">이 페이지는 위 논문의 <b>재현과 확장</b>이다. 논문의 VLM-GP를 Isaac Sim에서 다시 만들고, GP에 <b>지면 정보</b>를 더했다.<br>재현·확장: <b>조동진 · 한지현</b> &nbsp;·&nbsp; 2026-2 공간지능특론</div>
-  <nav class="btns" aria-label="링크">
-    <a class="btn" href="https://arxiv.org/abs/2611.11665" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg><span>arXiv<small>원 논문</small></span></a>
-    <a class="btn" href="https://yzwfromk.github.io/HINT_VLM/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Project<small>원 논문 페이지</small></span></a>
-    <span class="btn off" id="proposalLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg><span>Proposal<small>링크 추가 예정</small></span></span>
-    <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h4v6H5v-2a4 4 0 0 1 2-4zM15 7h4v6h-6v-2a4 4 0 0 1 2-4z"/></svg><span>BibTeX</span></a>
-  </nav>
-</header>
+<section class="hero wrap" id="top" aria-labelledby="title">
+  <div class="hero-grid">
+    <div>
+      <span class="venue-chip">CoRL 2026 Workshop · SISREN</span>
+      <h1 class="title" id="title"><em>HINT-VLM</em>: Humanoid Interactive Navigation over Rough Terrain with Embodiment-Grounded Vision-Language Model</h1>
+      <p class="authors"><span>Ziwon Yoon<sup>1</sup></span><span>Seok Hwan Kim<sup>1</sup></span><span>Yiyu Chen<sup>2</sup></span><span>Quan Nguyen<sup>3</sup></span><span>Lu Gan<sup>1</sup></span><span>Ye Zhao<sup>1</sup></span></p>
+      <p class="affil note"><span><sup>1</sup>Georgia Tech</span><span><sup>2</sup>VinMotion</span><span><sup>3</sup>USC</span></p>
+      <p class="ours-line">이 페이지는 위 논문의 <b>재현과 확장</b>이다. VLM-GP를 Isaac Sim에서 다시 만들고 GP에 <b>지면 정보</b>를 더했다.<br><b>조동진 · 한지현</b> · 2026-2 공간지능특론</p>
+      <nav class="btns" aria-label="링크">
+        <span class="btn off" id="proposalLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>프로포절 영상 <small>추가 예정</small></span>
+        <a class="btn" href="https://arxiv.org/abs/2611.11665" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg>arXiv</a>
+        <a class="btn" href="https://yzwfromk.github.io/HINT_VLM/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>원 논문 페이지</a>
+        <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h4v6H5v-2a4 4 0 0 1 2-4zM15 7h4v6h-6v-2a4 4 0 0 1 2-4z"/></svg>BibTeX</a>
+      </nav>
+    </div>
+    <figure class="hero-media">
+      <video src="assets/chair_push_5grounds.mp4" autoplay muted loop playsinline controls aria-label="같은 책상 의자를 타일, 나무, 잔디, 카펫, 자갈 위에서 미는 영상"></video>
+      <figcaption class="note">같은 13 kg 의자, 같은 힘(최대 70 N). 바닥만 다르다. 타일·나무에서는 밀리고 잔디·카펫·자갈에서는 멈춘다.</figcaption>
+    </figure>
+  </div>
+  <div class="floorband" aria-hidden="true">
+    <div style="background-image:url(assets/demo/coffeetable_roxana_round_tile.jpg)"><span>타일</span><small>μ .20–.40</small></div>
+    <div style="background-image:url(assets/demo/coffeetable_roxana_round_wood.jpg)"><span>나무</span><small>μ .30–.50</small></div>
+    <div style="background-image:url(assets/demo/coffeetable_roxana_round_grass.jpg)"><span>잔디</span><small>μ .45–.70</small></div>
+    <div style="background-image:url(assets/demo/coffeetable_roxana_round_carpet.jpg)"><span>카펫</span><small>μ .55–.80</small></div>
+    <div style="background-image:url(assets/demo/coffeetable_roxana_round_gravel.jpg)"><span>자갈</span><small>μ .70–.90</small></div>
+  </div>
+</section>
 
 <main>
 <section class="wrap sec" id="overview" aria-labelledby="ov-h">
-  <p class="eyebrow">Overview</p>
+  <p class="eyebrow"><b>01</b>개요</p>
   <h2 id="ov-h">밀고 갈까, 돌아갈까?</h2>
   <div class="ov-grid" style="margin-top:22px">
     <div class="tldr">
@@ -460,13 +494,8 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="experiment" aria-labelledby="demo-h">
-  <p class="eyebrow">Experiment</p>
+  <p class="eyebrow"><b>02</b>실험</p>
   <h2 id="demo-h">바닥이 바뀌면, 밀 수 있는 물체도 바뀔까?</h2>
-  <figure class="teaser">
-    <video src="assets/chair_push_5grounds.mp4" autoplay muted loop playsinline controls aria-label="같은 책상 의자를 타일, 나무, 잔디, 카펫, 자갈 위에서 미는 영상"></video>
-    <figcaption>같은 13 kg 책상 의자를 최대 70 N으로 제한된 평판이 0.5 m/s로 민다. 타일과 나무에서는 밀리고, 잔디·카펫·자갈에서는 멈춘다. 다섯 칸 모두 질량과 물체 마찰은 같고 지면만 다르다. 원 논문의 GP는 이 다섯 칸을 구분하지 못한다.</figcaption>
-  </figure>
-  <h3 class="sub-h">같은 물체, 다섯 가지 바닥</h3>
   <p class="lede">물체를 고르고 지면을 눌러 보자. 같은 물체를 같은 카메라 위치·같은 방향에서 지면만 바꿔 민 실제 테스트 trial이다. 지면을 누르면 시뮬레이션 결과와 세 가지 판단이 나온다. 밀어내는 데 필요한 힘은 μ<sub>물체</sub>·μ<sub>지면</sub>·m·g이고, 평판은 70 N에서 멈춘다.</p>
   <ul class="limits" style="margin-top:12px;font-size:.92rem"><li><b>Vanilla VLM</b>: 이 이미지를 본 Qwen이 “로봇이 밀어낼 수 있나?”에 Yes라고 답할 확률. VLM만의 판단이다.</li><li>막대가 가운데 선(0.5)을 넘으면 <b>O</b>(밀 수 있다), 못 넘으면 <b>X</b>(밀 수 없다).</li><li><b>VLM-GP (물체만)</b>: VLM 판단에 GP 보정을 더한 값. GP는 지면을 모른다.</li><li><b>VLM-GP + 지면</b>: 여기에 VLM이 이미지에서 읽은 지면 종류를 더한 값. 두 GP 모두 질량·마찰은 시뮬레이터 값이다.</li></ul>
   <div class="kicker">물체 선택</div>
@@ -499,7 +528,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="try" aria-labelledby="try-h">
-  <p class="eyebrow">Try it</p>
+  <p class="eyebrow"><b>03</b>직접 해 보기</p>
   <h2 id="try-h">가구와 바닥을 골라 판단해 보기</h2>
   <p class="lede">학습에 쓴 가구 중 종류별 12종이다. 가구와 지면을 고르고 <b>판단하기</b>를 누르면 VLM-GP(+지면)가 밀 수 있는지(O) 없는지(X)를 판단하고, 시뮬레이션에서 그 조합을 실제로 밀어 본 결과와 비교한다.</p>
   <div class="tool">
@@ -546,7 +575,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="unseen" aria-labelledby="unseen-h">
-  <p class="eyebrow">Unseen object</p>
+  <p class="eyebrow"><b>04</b>처음 보는 물체</p>
   <h2 id="unseen-h">처음 보는 안락의자, 카펫 위에서</h2>
   <p class="lede">학습에 한 번도 쓰지 않은 가구는 논문 방식대로 판단한다. VLM이 첫인상을 말하고, 이미지에서 질량·마찰·재질·지면을 추정하면, GP가 그 속성으로 VLM의 판단을 올리거나 내린다.</p>
   <div class="case">
@@ -572,7 +601,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="method" aria-labelledby="method-h">
-  <p class="eyebrow">Method</p>
+  <p class="eyebrow"><b>05</b>방법</p>
   <h2 id="method-h">이미지에서 밀기 판단까지</h2>
   <div class="eqbox">
     <math display="block"><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mtext>VLM</mtext></msub><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>Δ</mi><mtext>GP</mtext></msub><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math>
@@ -603,7 +632,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="results" aria-labelledby="res-h">
-  <p class="eyebrow">Results</p>
+  <p class="eyebrow"><b>06</b>결과</p>
   <h2 id="res-h">재현, 그리고 지면을 더한 결과</h2>
 
   <div class="kicker">HINT-VLM Table I 재현 (시뮬레이션 열)</div>
@@ -649,7 +678,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="limits" aria-labelledby="lim-h">
-  <p class="eyebrow">Limitations</p>
+  <p class="eyebrow"><b>07</b>한계</p>
   <h2 id="lim-h">한계</h2>
   <ul class="limits">
     <li>시뮬레이션만 했다. 휴머노이드 대신 힘이 제한된 평판이 밀기 때문에 넘어지는 실패가 없고, 70 N 한계는 G1 측정에서 가져왔다.</li>
@@ -660,7 +689,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="bibtex" aria-labelledby="cite-h">
-  <p class="eyebrow">Citation</p>
+  <p class="eyebrow"><b>08</b>인용</p>
   <h2 id="cite-h">BibTeX</h2>
   <p class="lede">이 프로젝트는 HINT-VLM을 재현하고 확장했다. 인용할 때는 원 논문을 인용해 주세요.</p>
   <div class="bib"><button type="button" class="copy" id="copyBib">복사</button><pre id="bibText">@inproceedings{yoon2026hintvlm,
@@ -675,7 +704,6 @@ footer{text-align:left;padding-inline:0}
 </main>
 
 <footer class="wrap">조동진 · 한지현 · 2026-2 공간지능특론. Isaac Sim 5.1, Isaac Lab 2.3.2, NVIDIA Nucleus 에셋, AGILE 제어기, Qwen3.5-9B로 만들었다. 원 논문 그림은 CC BY 4.0에 따라 출처와 함께 실었다.</footer>
-</div>
 </div>
 
 <script>
@@ -749,16 +777,21 @@ const SER=[["항상 밀기",[4.87,4.87,4.87,4.87,4.87],"var(--muted)","4 4"],["G
 })();
 </script>
 <script>
-/* 목차 강조 + 테마 + BibTeX 복사 */
+/* 목차 강조 + 진행선 + 테마 + BibTeX 복사 */
 (()=>{
   const links=[...document.querySelectorAll(".toc a")];
   const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
-  const mark=()=>{let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<innerHeight*.35)cur=s}
-    links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur.id))};
-  addEventListener("scroll",mark,{passive:true});mark();
-  const root=document.documentElement,lbl=document.getElementById("themeLbl");
-  const sync=()=>{lbl.textContent=root.dataset.theme==="dark"?"라이트 모드":"다크 모드"};sync();
-  document.getElementById("themeBtn").addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";sync();try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}});
+  const prog=document.getElementById("progress");
+  const onScroll=()=>{let cur=null;for(const s of secs){if(s.getBoundingClientRect().top<innerHeight*.35)cur=s}
+    links.forEach(a=>a.classList.toggle("on",!!cur&&a.getAttribute("href")==="#"+cur.id));
+    const on=document.querySelector(".toc a.on"),toc=document.querySelector(".toc");
+    if(on&&on!==onScroll.last){onScroll.last=on;toc.scrollTo({left:on.offsetLeft-toc.clientWidth/2+on.clientWidth/2,behavior:"smooth"})}
+    const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`};
+  addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
+  const root=document.documentElement,btn=document.getElementById("themeBtn"),ic=document.getElementById("themeIcon");
+  const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  const sync=()=>{const d=root.dataset.theme==="dark";ic.innerHTML=d?SUN:MOON;btn.setAttribute("aria-label",d?"밝은 화면으로 바꾸기":"어두운 화면으로 바꾸기")};sync();
+  btn.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";sync();try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}});
   const cb=document.getElementById("copyBib");
   cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("bibText").textContent);cb.textContent="복사됨"}catch(e){cb.textContent="직접 복사해 주세요"}setTimeout(()=>cb.textContent="복사",1600)});
 })();
