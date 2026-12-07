@@ -348,8 +348,11 @@ ul.limits{margin-left:0}
 /* hero: 왼쪽 글, 오른쪽 영상 */
 .hero{text-align:left;padding-block:56px 0;scroll-margin-top:64px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
-.hero-grid>div:first-child{max-width:820px}
-.hero-media{max-width:960px}
+.hero-grid>div:first-child{max-width:860px;margin:0 auto;text-align:center}
+.hero-media{max-width:960px;margin:0 auto}
+.hero h1.title{text-align:center}
+.hero .authors,.hero .affil,.btns{justify-content:center}
+.hero-media figcaption{text-align:center}
 .venue-chip{display:inline-flex;align-items:center;gap:8px;font:500 .78rem var(--body);color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:5px 12px}
 .venue-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .hero h1.title{font:700 clamp(1.8rem,4.2vw,3rem)/1.22 var(--display);letter-spacing:-.02em;margin:16px 0 0;max-width:none;text-align:left}
@@ -374,13 +377,13 @@ a.btn.primary:hover{color:#fff;filter:brightness(1.08)}
 .floorband span{position:absolute;left:8px;bottom:6px;font:600 .74rem var(--display);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .floorband small{position:absolute;right:8px;bottom:7px;font:500 .66rem var(--mono);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 
-/* overview */
-.ov-fig{margin:0}.ov-fig figcaption{text-align:right}
-.ov-fig img{width:100%;max-width:430px;margin-left:auto;display:block;border-radius:12px;background:#fff;border:1px solid var(--line)}
-.ov-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:start}
-.ov-grid .lede{margin-top:0}
-.tldr h3{font-size:1rem;margin:24px 0 6px}
-.tldr p{font-size:.97rem}
+/* overview (TL;DR) */
+.ov-fig{margin:24px auto 0;max-width:640px;text-align:center}
+.ov-fig img{width:100%;max-width:640px;display:block;margin:0 auto;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.tldr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.tldr h3{font-size:1.02rem;margin:0 0 6px;padding-top:10px;border-top:2px solid var(--accent)}
+.tldr p{font-size:.95rem;color:var(--ink)}
+@media (max-width:900px){.tldr{grid-template-columns:minmax(0,1fr);gap:16px}}
 .modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 .module{background:var(--surface);border-radius:14px;padding:14px 16px;border:1px solid transparent}
 .module h4{margin:0;font:600 .95rem var(--display)}
@@ -441,15 +444,15 @@ footer{text-align:left;padding-inline:0}
 <header class="topbar">
   <div class="topbar-in">
     <a class="wordmark" href="#top"><i aria-hidden="true"><span style="background:var(--f-tile)"></span><span style="background:var(--f-wood)"></span><span style="background:var(--f-grass)"></span><span style="background:var(--f-carpet)"></span><span style="background:var(--f-gravel)"></span></i>HINT-VLM<b style="font-weight:500;color:var(--muted)">&nbsp;+ 지면</b></a>
-    <nav class="toc" aria-label="목차">
-      <a href="#overview">개요</a>
-      <a href="#experiment">실험</a>
-      <a href="#try">직접 해 보기</a>
-      <a href="#unseen">처음 보는 물체</a>
-      <a href="#method">방법</a>
-      <a href="#results">결과</a>
-      <a href="#conclusion">결론</a>
-      <a href="#limits">한계</a>
+    <nav class="toc" aria-label="Contents">
+      <a href="#overview">TL;DR</a>
+      <a href="#experiment">Experiment</a>
+      <a href="#try">Try It</a>
+      <a href="#unseen">Unseen Object</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#conclusion">Takeaways</a>
+      <a href="#limits">Limitations</a>
       <a href="#bibtex">BibTeX</a>
     </nav>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="어두운 화면으로 바꾸기"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -489,15 +492,13 @@ footer{text-align:left;padding-inline:0}
 
 <main>
 <section class="wrap sec" id="overview" aria-labelledby="ov-h">
-  <p class="eyebrow"><b>01</b>개요</p>
+  <p class="eyebrow"><b>01</b>TL;DR</p>
   <h2 id="ov-h">밀고 갈까, 돌아갈까?</h2>
-  <div class="ov-grid" style="margin-top:22px">
-    <div class="tldr">
-      <p class="lede">HINT-VLM은 거친 지형에서 휴머노이드가 길을 막은 물체를 <b>밀고 지나갈지, 돌아갈지</b>를 물체를 건드리기 전에 정한다. 카메라 이미지 한 장에서 시작해 실제 밀기까지 네 단계로 이어진다.</p>
-      <h3>우리가 한 것</h3>
-      <p>이 중 핵심인 <b>VLM-GP</b>를 Isaac Sim에서 다시 만들었다. 가구 70종 × 지면 5종, 28,000번 밀어 논문 시뮬레이션 결과(AUROC 0.70)를 같은 수준(0.73)으로 재현했다. 그런데 원 논문의 GP는 질량·마찰·크기·재질만 보고 <b>바닥을 보지 않는다</b>. 같은 의자도 타일에서는 밀리고 자갈에서는 안 밀린다. 그래서 GP 입력에 지면 마찰을 더했다.</p>
-    </div>
-    <figure class="ov-fig"><img src="assets/paper_overview.jpg" alt="HINT-VLM 전체 구조: RGB 이미지에서 VLM이 물체 이동 가능성을 예측하고, 지형을 복원하고, 불확실성을 고려한 경로를 계획한 뒤 상태 기계로 민다"><figcaption>HINT-VLM 전체 구조. 그림 출처: Yoon et al., 2026 (CC BY 4.0).</figcaption></figure>
+  <figure class="ov-fig"><img src="assets/paper_overview.jpg" alt="HINT-VLM 전체 구조: RGB 이미지에서 VLM이 물체 이동 가능성을 예측하고, 지형을 복원하고, 불확실성을 고려한 경로를 계획한 뒤 상태 기계로 민다"><figcaption>HINT-VLM 전체 구조. 그림 출처: Yoon et al., 2026 (CC BY 4.0).</figcaption></figure>
+  <div class="tldr">
+    <div><h3>문제</h3><p>거친 지형을 걷는 휴머노이드가 길을 막은 물체를 만나면, 물체를 건드리기 전에 <b>밀고 지나갈지, 돌아갈지</b>를 정해야 한다. 밀 수 있는지는 물체의 질량·마찰과 로봇이 낼 수 있는 힘에 달려 있어 이미지 한 장만으로는 판단하기 어렵다.</p></div>
+    <div><h3>핵심 방법</h3><p>VLM이 이미지를 보고 이동 가능성의 첫인상(prior)을 주고, 로봇이 실제로 밀어 본 결과로 학습한 <b>GP가 이를 보정</b>한다(VLM-GP). 여기에 물체에 가려진 지형 복원과, 밀기 성공 확률을 반영한 경로 계획을 붙여 밀지 돌아갈지 고른다.</p></div>
+    <div><h3>우리가 한 것</h3><p>핵심인 <b>VLM-GP</b>를 Isaac Sim에서 다시 만들었다. 가구 70종 × 지면 5종, 28,000번 밀어 논문 시뮬레이션 결과(AUROC 0.70)를 같은 수준(0.73)으로 재현했다. 그런데 원 논문의 GP는 질량·마찰·크기·재질만 보고 <b>바닥을 보지 않는다</b>. 같은 의자도 타일에서는 밀리고 자갈에서는 안 밀린다. 그래서 GP 입력에 지면 마찰을 더했다.</p></div>
   </div>
   <div class="modules">
     <div class="module ours"><span class="tag">재현 + 확장</span><h4>VLM-GP 이동 가능성</h4><p>VLM이 주는 이동 가능성 prior에, 로봇이 실제로 밀어 본 결과로 학습한 GP 잔차를 더해 밀기 성공 확률 p를 낸다. 우리는 여기에 지면을 더했다.</p></div>
@@ -513,7 +514,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="experiment" aria-labelledby="demo-h">
-  <p class="eyebrow"><b>02</b>실험</p>
+  <p class="eyebrow"><b>02</b>Experiment</p>
   <h2 id="demo-h">바닥이 바뀌면, 밀 수 있는 물체도 바뀔까?</h2>
   <p class="lede">물체를 고르고 지면을 눌러 보자. 같은 물체를 같은 카메라 위치·같은 방향에서 지면만 바꿔 민 실제 테스트 trial이다. 지면을 누르면 시뮬레이션 결과와 세 가지 판단이 나온다. 밀어내는 데 필요한 힘은 μ<sub>물체</sub>·μ<sub>지면</sub>·m·g이고, 평판은 70 N에서 멈춘다.</p>
   <ul class="limits" style="margin-top:12px;font-size:.92rem"><li><b>Vanilla VLM</b>: 이 이미지를 본 Qwen이 “로봇이 밀어낼 수 있나?”에 Yes라고 답할 확률. VLM만의 판단이다.</li><li>막대가 가운데 선(0.5)을 넘으면 <b>O</b>(밀 수 있다), 못 넘으면 <b>X</b>(밀 수 없다).</li><li><b>VLM-GP (물체만)</b>: VLM 판단에 GP 보정을 더한 값. GP는 지면을 모른다.</li><li><b>VLM-GP + 지면</b>: 여기에 VLM이 이미지에서 읽은 지면 종류를 더한 값. 두 GP 모두 질량·마찰은 시뮬레이터 값이다.</li></ul>
@@ -547,7 +548,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="try" aria-labelledby="try-h">
-  <p class="eyebrow"><b>03</b>직접 해 보기</p>
+  <p class="eyebrow"><b>03</b>Try It</p>
   <h2 id="try-h">가구와 바닥을 골라 판단해 보기</h2>
   <p class="lede">학습에 쓴 가구 중 종류별 12종이다. 가구와 지면을 고르고 <b>판단하기</b>를 누르면 VLM-GP(+지면)가 밀 수 있는지(O) 없는지(X)를 판단하고, 시뮬레이션에서 그 조합을 실제로 밀어 본 결과와 비교한다.</p>
   <div class="tool">
@@ -594,7 +595,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="unseen" aria-labelledby="unseen-h">
-  <p class="eyebrow"><b>04</b>처음 보는 물체</p>
+  <p class="eyebrow"><b>04</b>Unseen Object</p>
   <h2 id="unseen-h">처음 보는 안락의자, 카펫 위에서</h2>
   <p class="lede">학습에 한 번도 쓰지 않은 가구는 논문 방식대로 판단한다. VLM이 첫인상을 말하고, 이미지에서 질량·마찰·재질·지면을 추정하면, GP가 그 속성으로 VLM의 판단을 올리거나 내린다.</p>
   <div class="case">
@@ -620,7 +621,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="method" aria-labelledby="method-h">
-  <p class="eyebrow"><b>05</b>방법</p>
+  <p class="eyebrow"><b>05</b>Method</p>
   <h2 id="method-h">이미지에서 밀기 판단까지</h2>
   <div class="eqbox">
     <math display="block"><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><msub><mi>z</mi><mtext>VLM</mtext></msub><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>Δ</mi><mtext>GP</mtext></msub><mo stretchy="false">(</mo><mi>φ</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math>
@@ -651,7 +652,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="results" aria-labelledby="res-h">
-  <p class="eyebrow"><b>06</b>결과</p>
+  <p class="eyebrow"><b>06</b>Results</p>
   <h2 id="res-h">재현, 그리고 지면을 더한 결과</h2>
 
   <div class="kicker">HINT-VLM Table I 재현 (시뮬레이션 열)</div>
@@ -697,7 +698,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="conclusion" aria-labelledby="concl-h">
-  <p class="eyebrow"><b>07</b>결론</p>
+  <p class="eyebrow"><b>07</b>Takeaways</p>
   <h2 id="concl-h">한눈에 보기</h2>
   <ol class="takeaways">
     <li><span class="tk-n">1</span><div><h3>재현은 논문과 같은 수준이다</h3><p>VLM-GP AUROC <b class="mono">0.73</b> (95% CI 0.67–0.79), 논문 시뮬레이션 결과 <span class="mono">0.70</span>. 더 좋은 게 아니라 구간 안에서 같다.</p></div></li>
@@ -707,7 +708,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="limits" aria-labelledby="lim-h">
-  <p class="eyebrow"><b>08</b>한계</p>
+  <p class="eyebrow"><b>08</b>Limitations</p>
   <h2 id="lim-h">한계</h2>
   <ul class="limits">
     <li>시뮬레이션만 했다. 휴머노이드 대신 힘이 제한된 평판이 밀기 때문에 넘어지는 실패가 없고, 70 N 한계는 G1 측정에서 가져왔다.</li>
@@ -718,7 +719,7 @@ footer{text-align:left;padding-inline:0}
 </section>
 
 <section class="wrap sec" id="bibtex" aria-labelledby="cite-h">
-  <p class="eyebrow"><b>09</b>인용</p>
+  <p class="eyebrow"><b>09</b>BibTeX</p>
   <h2 id="cite-h">BibTeX</h2>
   <p class="lede">이 프로젝트는 HINT-VLM을 재현하고 확장했다. 인용할 때는 원 논문을 인용해 주세요.</p>
   <div class="bib"><button type="button" class="copy" id="copyBib">복사</button><pre id="bibText">@inproceedings{yoon2026hintvlm,
